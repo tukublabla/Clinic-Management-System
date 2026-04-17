@@ -1,0 +1,25 @@
+<template>
+    <lightning-card title="Nurse Workspace">
+
+        <div class="slds-p-around_medium">
+
+            <!-- Patient Form -->
+            <h2 class="slds-text-heading_medium slds-m-bottom_small">
+                Patient Registration
+            </h2>
+
+            <c-patient-form onpatientcreated={handlePatientCreated}></c-patient-form>
+
+            <hr class="slds-m-vertical_medium"/>
+
+            <!-- Appointment Form -->
+            <h2 class="slds-text-heading_medium slds-m-bottom_small">
+                Book Appointment
+            </h2>
+
+            <c-appointment-form patient-id={patientId}></c-appointment-form>
+
+        </div>
+
+    </lightning-card>
+</template>

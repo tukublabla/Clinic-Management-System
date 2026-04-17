@@ -1,0 +1,109 @@
+<template>
+    <lightning-card title="Payment Collection" icon-name="standard:payment_gateway">
+
+        <div class="slds-m-around_medium">
+
+            <!-- Search Section -->
+            <div class="slds-grid slds-gutters slds-m-bottom_medium">
+                <div class="slds-col slds-size_8-of-12">
+                    <lightning-input
+                        type="text"
+                        label="Search by Appointment ID"
+                        placeholder="e.g. APID-0002"
+                        value={searchTerm}
+                        onchange={handleSearchChange}>
+                    </lightning-input>
+                </div>
+                <div class="slds-col slds-size_4-of-12 slds-m-top_large">
+                    <lightning-button
+                        variant="brand"
+                        label="Search"
+                        onclick={handleSearch}>
+                    </lightning-button>
+                </div>
+            </div>
+
+            <!-- No Result -->
+            <template if:true={noResult}>
+                <div class="slds-text-color_error slds-m-bottom_medium">
+                    No bill found for this Appointment ID.
+                </div>
+            </template>
+
+            <!-- Bill Summary -->
+            <template if:true={bill}>
+
+                <!-- Bill Info -->
+                <div class="slds-box slds-m-bottom_medium">
+                    <div class="slds-grid slds-gutters">
+                        <div class="slds-col">
+                            <p><strong>Bill:</strong> {bill.billName}</p>
+                            <p><strong>Status:</strong> {bill.status}</p>
+                        </div>
+                        <div class="slds-col slds-text-align_right">
+                            <p><strong>Total:</strong> {bill.totalAmount}</p>
+                            <p><strong>Paid:</strong> {bill.amountPaid}</p>
+                            <p><strong>Balance Due:</strong> {bill.balanceDue}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Line Items Table -->
+                <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-m-bottom_medium">
+                    <thead>
+                        <tr class="slds-line-height_reset">
+                            <th>Select</th>
+                            <th>Service</th>
+                            <th>Qty</th>
+                            <th>Unit Price</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={bill.lineItems} for:item="item">
+                            <tr key={item.Id}>
+                                <td>
+                                    <template if:false={item.Is_Paid__c}>
+                                        <lightning-input
+                                            type="checkbox"
+                                            label=""
+                                            data-id={item.Id}
+                                            onchange={handleCheckbox}>
+                                        </lightning-input>
+                                    </template>
+                                    <template if:true={item.Is_Paid__c}>
+                                        —
+                                    </template>
+                                </td>
+                                <td>{item.Name}</td>
+                                <td>{item.Quantity__c}</td>
+                                <td>{item.Unit_Price__c}</td>
+                                <td>{item.Line_Total__c}</td>
+                                <td>
+                                    <template if:true={item.Is_Paid__c}>
+                                        <span class="slds-badge slds-badge_success">Paid</span>
+                                    </template>
+                                    <template if:false={item.Is_Paid__c}>
+                                        <span class="slds-badge">Unpaid</span>
+                                    </template>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+
+                <!-- Collect Payment Button -->
+                <lightning-button
+                    variant="success"
+                    label="Collect Payment"
+                    onclick={handleCollectPayment}
+                    disabled={isCollectDisabled}>
+                </lightning-button>
+
+            </template>
+
+        </div>
+
+    </lightning-card>
+</template>

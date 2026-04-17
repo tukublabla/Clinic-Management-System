@@ -1,0 +1,29 @@
+<template>
+    <lightning-card title="Redirect to Appointment" icon-name="standard:search">
+        <div class="slds-m-around_medium">
+            <div class="slds-grid slds-gutters">
+                <div class="slds-col slds-size_8-of-12">
+                    <lightning-input
+                        type="text"
+                        label="Enter Appointment ID"
+                        placeholder="e.g. APID-0002"
+                        value={searchTerm}
+                        onchange={handleSearchChange}>
+                    </lightning-input>
+                </div>
+                <div class="slds-col slds-size_4-of-12 slds-m-top_large">
+                    <lightning-button
+                        variant="brand"
+                        label="Search"
+                        onclick={handleSearch}>
+                    </lightning-button>
+                </div>
+            </div>
+            <template if:true={notFound}>
+                <p class="slds-text-color_error slds-m-top_small">
+                    No appointment found for this ID.
+                </p>
+            </template>
+        </div>
+    </lightning-card>
+</template>

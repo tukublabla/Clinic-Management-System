@@ -1,0 +1,15 @@
+<template>
+    <lightning-card title="Appointments Not Showed Up" icon-name="standard:appointment">
+        <template if:true={appointments}>
+            <lightning-datatable
+                key-field="Id"
+                data={appointments}
+                columns={columns}>
+            </lightning-datatable>
+        </template>
+
+        <template if:false={appointments}>
+            <p class="slds-p-around_medium">No missed appointments</p>
+        </template>
+    </lightning-card>
+</template>

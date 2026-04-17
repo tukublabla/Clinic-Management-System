@@ -1,0 +1,29 @@
+<template>
+    <lightning-card title="Patient Registration">
+        <div class="slds-p-around_medium">
+
+            <lightning-input label="Patient Name" value={patientName} onchange={handleChange} data-field="patientName"></lightning-input>
+
+            <lightning-input label="Phone" value={phone} onchange={handleChange} data-field="phone"></lightning-input>
+
+            <lightning-input type="number" label="Age" value={age} onchange={handleChange} data-field="age"></lightning-input>
+
+            <lightning-input type="email" label="Email" value={email} onchange={handleChange} data-field="email"></lightning-input>
+
+            <lightning-combobox
+                label="Gender"
+                value={gender}
+                options={genderOptions}
+                onchange={handleChange}
+                data-field="gender">
+            </lightning-combobox>
+
+            <lightning-textarea label="Address" value={address} onchange={handleChange} data-field="address"></lightning-textarea>
+
+            <div class="slds-m-top_medium">
+                <lightning-button variant="brand" label="Save" onclick={handleSubmit}></lightning-button>
+            </div>
+
+        </div>
+    </lightning-card>
+</template>

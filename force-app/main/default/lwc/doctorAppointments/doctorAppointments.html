@@ -1,0 +1,36 @@
+<template>
+    <lightning-card title="My Appointments" icon-name="standard:appointment">
+        <div class="slds-m-around_medium">
+            <template if:true={appointments.length}>
+                <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                    <thead>
+                        <tr class="slds-line-height_reset">
+                            <th scope="col">Appointment ID</th>
+                            <th scope="col">Patient Name</th>
+                            <th scope="col">Date / Time</th>
+                            <th scope="col">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={appointments} for:item="appt">
+                            <tr key={appt.Id}>
+                                <td>
+                                    <a href={appt.recordUrl} target="_blank">{appt.Name}</a>
+                                </td>
+                                <td>
+                                    <a href={appt.patientUrl} target="_blank">{appt.patientName}</a>
+                                </td>
+                                <td>{appt.displayDateTime}</td>
+                                <td>{appt.Status__c}</td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </template>
+            
+            <template if:false={appointments.length}>
+                <p class="slds-text-align_center">No appointments for today.</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>

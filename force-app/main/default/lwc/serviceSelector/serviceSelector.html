@@ -1,0 +1,71 @@
+<template>
+    <lightning-card title="Add Services" icon-name="standard:service_appointment">
+
+        <div class="slds-m-around_medium">
+
+            <template for:each={rows} for:item="row" for:index="index">
+                <div key={row.id} class="slds-grid slds-gutters slds-m-bottom_small">
+
+                    <div class="slds-col slds-size_6-of-12">
+                        <lightning-combobox
+                            label="Service"
+                            value={row.serviceId}
+                            options={serviceOptions}
+                            placeholder="Select a service"
+                            data-index={index}
+                            onchange={handleServiceChange}>
+                        </lightning-combobox>
+                    </div>
+
+                    <div class="slds-col slds-size_3-of-12">
+                        <lightning-input
+                            type="number"
+                            label="Quantity"
+                            value={row.quantity}
+                            min="1"
+                            data-index={index}
+                            onchange={handleQuantityChange}>
+                        </lightning-input>
+                    </div>
+
+                    <div class="slds-col slds-size_3-of-12 slds-m-top_large">
+                        <lightning-button
+                            label="Remove"
+                            variant="destructive"
+                            data-index={index}
+                            onclick={removeRow}
+                            disabled={isSingleRow}>
+                        </lightning-button>
+                    </div>
+
+                </div>
+            </template>
+
+            <div class="slds-m-top_small slds-m-bottom_medium">
+                <lightning-button
+                    label="+ Add Another Service"
+                    variant="neutral"
+                    icon-name="utility:add"
+                    onclick={addRow}>
+                </lightning-button>
+            </div>
+            
+            <lightning-button
+                variant="brand"
+                label="Save Services"
+                icon-name="utility:save"
+                onclick={handleSubmit}
+                disabled={isLoading}>
+            </lightning-button>
+
+            <template if:true={isLoading}>
+                <lightning-spinner
+                    alternative-text="Saving..."
+                    size="small">
+                </lightning-spinner>
+            </template>
+
+        </div>
+
+    </lightning-card>
+</template>

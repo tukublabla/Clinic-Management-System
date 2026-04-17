@@ -1,0 +1,43 @@
+<template>
+    <lightning-card title="Update Consultation">
+        
+        <lightning-datatable
+            key-field="Id"
+            data={appointments}
+            columns={columns}
+            onrowaction={handleRowAction}>
+        </lightning-datatable>
+
+        <template if:true={showForm}>
+            <lightning-card title="Update Details" class="slds-m-top_medium">
+                
+                <lightning-input type="datetime-local"
+                    label="Actual Start Time"
+                    name="startTime"
+                    onchange={handleChange}>
+                </lightning-input>
+
+                <lightning-input type="datetime-local"
+                    label="Actual End Time"
+                    name="endTime"
+                    onchange={handleChange}>
+                </lightning-input>
+
+                <lightning-combobox
+                    label="Appointment Outcome"
+                    name="outcome"
+                    options={outcomeOptions}
+                    onchange={handleChange}>
+                </lightning-combobox>
+
+                <lightning-button 
+                    label="Save"
+                    variant="brand"
+                    onclick={handleSave}>
+                </lightning-button>
+
+            </lightning-card>
+        </template>
+
+    </lightning-card>
+</template>
